@@ -1,0 +1,189 @@
+✅Step 1:  add project in eclipse
+from C:\Users\akhil\OneDrive\Desktop\Home\5.Senior Software Engineer\Diagram\My Project\MyWebApp.zip
+or Create by Chatgpt
+Create one project using same and provide me zip file Make It Login page and Attractive and logout Create Web Project • Create a Java Web Application using Servlet + JSP • Use ANT as the build tool • Add basic files: o index.jsp o Servlet class o web.xml
+
+or 
+Your Java Web Application (Servlet + JSP + ANT) project is ready
+
+📦 Project Includes
+
+Attractive Login Page (index.jsp)
+
+LoginServlet (authentication)
+
+Welcome page with Logout
+
+LogoutServlet
+
+web.xml configuration
+
+ANT build.xml
+
+Clean standard Java Web App structure
+
+✅Step 2: Add jar to Project
+from C:\Users\akhil\OneDrive\Desktop\Home\5.Senior Software Engineer\Diagram\My Project\javax.servlet-api-3.1.0.jar
+
+Right-click project → Build Path
+
+Add External Archives
+
+Select servlet-api.jar
+
+Click Apply & Close
+
+
+
+✅Step 3: Change build.xml
+
+from C:\Users\akhil\OneDrive\Desktop\Home\5.Senior Software Engineer\Diagram\My Project\build.xml.txt
+mainly this line -   <fileset dir="C:/MySoftwareInstalled/apache-tomcat-9.0.109-windows-x64/apache-tomcat-9.0.109/lib">
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="MyWebApp2" default="war" basedir=".">
+
+    <!-- ===================== -->
+    <!-- Project Directories   -->
+    <!-- ===================== -->
+    <property name="src.dir" value="src"/>
+    <property name="web.dir" value="WebContent"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="war.name" value="MyWebApp2"/>
+
+    <!-- ===================== -->
+    <!-- Tomcat Home           -->
+    <!-- ===================== -->
+    <property name="tomcat.home"
+        value="C:/MySoftwareInstalled/apache-tomcat-9.0.109-windows-x64/apache-tomcat-9.0.109"/>
+
+    <!-- ===================== -->
+    <!-- Classpath             -->
+    <!-- ===================== -->
+    <path id="compile.classpath">
+        <fileset dir="${tomcat.home}/lib">
+            <include name="servlet-api.jar"/>
+        </fileset>
+    </path>
+
+    <!-- ===================== -->
+    <!-- Clean                 -->
+    <!-- ===================== -->
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <!-- ===================== -->
+    <!-- Compile Java          -->
+    <!-- ===================== -->
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               includeantruntime="false"
+               classpathref="compile.classpath"/>
+    </target>
+
+    <!-- ===================== -->
+    <!-- Create WAR            -->
+    <!-- ===================== -->
+    <target name="war" depends="clean,compile">
+        <mkdir dir="${dist.dir}"/>
+
+        <war destfile="${dist.dir}/${war.name}.war"
+             webxml="${web.dir}/WEB-INF/web.xml">
+
+            <!-- JSP, HTML, CSS -->
+            <fileset dir="${web.dir}">
+                <exclude name="WEB-INF/web.xml"/>
+            </fileset>
+
+            <!-- Compiled Classes -->
+            <classes dir="${classes.dir}"/>
+
+        </war>
+    </target>
+
+</project>
+
+
+
+
+
+✅Step 4: Create Dockerfile 
+Right click on project and create file
+1.Dockerfile
+2.Inside File
+
+# Use official Tomcat base image
+FROM tomcat:9.0
+
+# Remove default webapps (optional, clean container)
+RUN rm -rf /usr/local/tomcat/webapps/*
+
+# Copy your WAR file into Tomcat webapps
+COPY dist/MyWebApp2.war /usr/local/tomcat/webapps/
+
+# Expose Tomcat port
+EXPOSE 8081
+
+# Start Tomcat
+CMD ["catalina.sh", "run"]
+
+ 
+✅Step 5:  Create build
+1.Right Click on build.xml from eclipse
+2.run as
+3.1 Ant build 
+
+✅Step 6: War file will be created inside C:\Diagram_Code\MyWebApp\dist\MyWebApp.war  
+
+✅Step 7: start Tomcat after Clicking on 
+C:\MySoftwareInstalled\apache-tomcat-9.0.109-windows-x64\apache-tomcat-9.0.109\bin\startup.bat
+
+✅Step 8: Run In web 
+http://localhost:8081/MyWebApp/
+--------------------------------------------------------
+✅Step 9: Step 6.1: Initialize Git Repository
+
+Go to your project root:
+
+cd C:\Diagram_Code\MyWebApp
+
+Initialize Git:
+Note: If exits then remove First -rmdir /s /q .git
+
+git init
+git status
+git add .
+git commit -m "Initial web app2"
+git remote add origin https://github.com/akhileshkumar4953/MyWebApp2.git
+git push -u origin master
+Verify:https://github.com/akhileshkumar4953/MyWebApp2
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+✅ STEP 6: Docker Login
+docker login
+
+docker build -t mywebapp2:1.0 .
+✅ STEP 7: Tag Image (CORRECT)
+
+docker run -d -p 9090:8080 --name mywebapp2-container mywebapp2:1.0
+
+docker tag mywebapp2:1.0 akhileshkumar4953/mywebapp2:1.0
+
+✅ STEP 8: Push Image
+docker push akhileshkumar4953/mywebapp2:1.0
+
+
+docker pull akhileshkumar4953/mywebapp2:1.0
+docker run -d -p 9090:8080 --name mywebapp2-container mywebapp2:1.0
+
+
+Verify:http://localhost:9090/MyWebApp2/
+-------------------------------------------------------------------------
